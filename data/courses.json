@@ -1,0 +1,54 @@
+{
+  "graduation_rules": {
+    "112": { "required": 6, "elective": 6, "total": 12 },
+    "113": { "required": 6, "elective": 9, "total": 15 }
+  },
+  "aliases": {
+    "資結": "資料結構",
+    "演算法": "演算法設計",
+    "圖學": "電腦圖學",
+    "資料庫": "資料庫系統"
+  },
+  "courses": [
+    {
+      "id": "CS201",
+      "name": "資料結構",
+      "credits": 3,
+      "category": "required",
+      "semester": "115-1",
+      "professor": "王小明",
+      "time": "週二 2-4節",
+      "prerequisites": []
+    },
+    {
+      "id": "CS202",
+      "name": "演算法設計",
+      "credits": 3,
+      "category": "required",
+      "semester": "115-1",
+      "professor": "李大華",
+      "time": "週三 5-7節",
+      "prerequisites": ["CS201"]
+    },
+    {
+      "id": "CS305",
+      "name": "電腦圖學",
+      "credits": 3,
+      "category": "elective",
+      "semester": "115-2",
+      "professor": "陳志強",
+      "time": "週四 2-4節",
+      "prerequisites": ["CS201"]
+    },
+    {
+      "id": "CS310",
+      "name": "資料庫系統",
+      "credits": 3,
+      "category": "elective",
+      "semester": "115-2",
+      "professor": "林美玲",
+      "time": "週五 2-4節",
+      "prerequisites": ["CS201"]
+    }
+  ]
+}

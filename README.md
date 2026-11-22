@@ -43,6 +43,8 @@ course-agent/
 | `query_course_db` | 查詢系所課程資料庫，取得課程代碼、學分數、授課教師、開課時段與先修要求。 | `keyword` (string, 選填)：課名關鍵字或代碼<br>`category` (string, 選填)：`required` 或 `elective` | JSON 字串，成功時回傳 `status: "success"` 與符合條件之 `courses` 清單。 | 查無符合課程時回傳 `status: "not_found"` 與提示訊息，避免模型自行編造開課資料。 |
 | `audit_credits` | 依據入學年度與已修課程清單，進行確定性學分缺口計算與目標課程先修資格比對。 | `admission_year` (string, 必填)：入學年度（如 `112`、`113`）<br>`completed_courses` (array[string], 必填)：已修課程清單<br>`target_course` (string, 選填)：欲檢核先修之課程 | JSON 字串，包含 `earned_credits`、`remaining_credits`、`unrecognized_courses` 與選填之 `prerequisite_check`。 | 1. 資料庫未收錄該入學年度時回傳 `status: "error"` 與支援年度清單。<br>2. 無法辨識的已修課程列於 `unrecognized_courses`。<br>3. 查無目標課程時於 `prerequisite_check` 回傳 `not_found`。 |
 
+> **測試環境說明**：本專案實測與以下 Execution Trace 皆使用 **Google Gemini API (`gemini-3.5-flash-lite`)**。因底層採用 OpenAI 相容 SDK 實作，評測時亦可直接替換環境變數改接 OpenAI API 或本機 Ollama。
+
 ## 環境建置與 Podman 執行方式
 
 ### 1. 前置條件

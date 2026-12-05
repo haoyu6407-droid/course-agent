@@ -69,8 +69,8 @@ course-agent/
 ### 2. 建置容器映像檔
 
 ```bash
-git clone [https://github.com/haoyu6407-droid/course-agent-hw2.git](https://github.com/haoyu6407-droid/course-agent-hw2.git)
-cd course-agent-hw2
+git clone [https://github.com/haoyu6407-droid/course-agent.git](https://github.com/haoyu6407-droid/course-agent.git)
+cd course-agent
 podman build -t course-agent:hw3 -f Containerfile .
 ```
 

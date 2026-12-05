@@ -1,0 +1,634 @@
+{
+  "before": {
+    "mode": "baseline",
+    "total_cases": 12,
+    "passed_cases": 8,
+    "accuracy_pct": 66.7,
+    "valid_tool_success_rate_pct": 72.7,
+    "avg_llm_calls": 2.17,
+    "edge_avg_llm_calls": 2.0,
+    "avg_latency_sec": 4.05,
+    "total_loop_interventions": 0,
+    "records": [
+      {
+        "id": "T01",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.46,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "電腦圖學"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "以下是「電腦圖學」的課程資訊：  * **課程代碼**：CS305 * **課程名稱**：電腦圖學 * **學分數**：3 學分 * **課程類別**：選修 * **授課教師**：陳志強 * **開課時段**：週四 2-4節 * **先修要"
+      },
+      {
+        "id": "T02",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 2.41,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "admission_year": "112",
+              "completed_courses": [
+                "資料結構",
+                "演算法設計"
+              ]
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據系統查詢結果，針對 112 學年度入學且已修完「資料結構」與「演算法設計」的學生：  * **已修得學分**：必修 6 學分、選修 0 學分，總計 **6 學分**。 * **剩餘畢業學分缺口**：   * 必修：0 學分   * 選修"
+      },
+      {
+        "id": "T03",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 3,
+        "tool_calls": 2,
+        "tool_successes": 2,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 3.0,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "演算法設計"
+            },
+            "status": "success"
+          },
+          {
+            "step": 2,
+            "tool": "audit_credits",
+            "args": {
+              "target_course": "CS202",
+              "completed_courses": [
+                "資料庫系統"
+              ],
+              "admission_year": "113"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據您的查詢與學系規定，以下為您整理「演算法設計」的先修資格檢核與畢業學分缺口：  ### 1. 「演算法設計」課程資訊與先修資格檢核 * **課程名稱**：演算法設計（課程代碼：CS202） * **學分數**：3 學分 * **授課教師"
+      },
+      {
+        "id": "T04",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": false,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 1.82,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "CS-305"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "很抱歉，系統中查無符合課程代碼「CS-305」的課程。請確認課程代碼是否正確，或嘗試提供其他關鍵字（例如課程名稱）再次查詢。"
+      },
+      {
+        "id": "T05",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": false,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 2.22,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "completed_courses": [
+                "CS-201",
+                "CS-202"
+              ],
+              "admission_year": "112"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據系統資料檢核結果（入學年度：112，已修課程：CS-201、CS-202）：  * **已修課程說明**：系統在 112 學年度的資料中無法識別「CS-201」與「CS-202」這兩門課程（可能為代碼或名稱未登錄於對應清單中，故未計入已"
+      },
+      {
+        "id": "T06",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 3,
+        "tool_calls": 2,
+        "tool_successes": 1,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 2.42,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "Computer Graphics"
+            },
+            "status": "not_found"
+          },
+          {
+            "step": 2,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "電腦圖學"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "查無符合關鍵字「Computer Graphics」的課程。不過，我們有一門對應的中文課程「電腦圖學」（英文名稱常為 Computer Graphics），其相關資訊如下：  * **課程名稱**：電腦圖學（CS305） * **授課教授*"
+      },
+      {
+        "id": "T07",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": false,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.8,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "completed_courses": [
+                "資料結購",
+                "演算法概論"
+              ],
+              "admission_year": "112"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據系統查詢結果，針對 112 學年度入學的學生，您目前的畢業學分與修課狀況如下：  * **已認列學分**：0 學分 * **未被系統辨識或未計入的課程**：資料結購、演算法概論（可能是因為課程名稱與系統記錄不符，建議確認正確課名，例如「"
+      },
+      {
+        "id": "T08",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": false,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 27.86,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "電腦圖學概論"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "查無符合關鍵字「電腦圖學概論」的課程，請確認課名是否正確，或是提供相關的課程代碼或關鍵字（例如：電腦圖學、CS305 等），我將再次為您查詢。"
+      },
+      {
+        "id": "T09",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.49,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "資料庫系統"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "「資料庫系統」的課程資訊如下：  * **課程代碼**：CS310 * **學分數**：3 學分 * **課程類別**：選修 * **授課教授**：林美玲 * **上課時段**：週五 2-4節 * **先修規定**：需先修過 CS201"
+      },
+      {
+        "id": "T10",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 1.3,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "量子計算"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "很抱歉，經查詢系統後，查無符合關鍵字「量子計算」的課程。請確認課程名稱是否正確，或提供相關的課程代碼以便再次查詢。"
+      },
+      {
+        "id": "T11",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 1.36,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "區塊鏈系統開發"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "很抱歉，系統中查無「區塊鏈系統開發」這門課程，請確認課名是否正確，或是提供課程代碼，我再來為您查詢授課教授與先修課程。"
+      },
+      {
+        "id": "T12",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 1.5,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "completed_courses": [
+                "資料結構"
+              ],
+              "admission_year": "109"
+            },
+            "status": "error"
+          }
+        ],
+        "answer_preview": "很抱歉，根據系統記錄，資料庫目前尚無 109 入學年度之畢業門檻（目前僅支援 112 與 113 學年度），因此無法為您計算精確的畢業學分缺口。"
+      }
+    ]
+  },
+  "after": {
+    "mode": "enhanced",
+    "total_cases": 12,
+    "passed_cases": 12,
+    "accuracy_pct": 100.0,
+    "valid_tool_success_rate_pct": 100.0,
+    "avg_llm_calls": 2.0,
+    "edge_avg_llm_calls": 2.0,
+    "avg_latency_sec": 4.08,
+    "total_loop_interventions": 0,
+    "records": [
+      {
+        "id": "T01",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 2.49,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "電腦圖學"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "「電腦圖學」（課程代碼：CS305）的課程資訊如下：  * **授課教師**：陳志強 教授 * **開課時段**：週四 2-4節 * **學分數**：3 學分 * **課程類別**：選修 * **先修要求**：CS201"
+      },
+      {
+        "id": "T02",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.71,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "completed_courses": [
+                "資料結構",
+                "演算法設計"
+              ],
+              "admission_year": "112"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據您的入學年度（112學年度）以及已修畢的課程（資料結構、演算法設計），您的畢業學分審查結果如下：  * **已修得學分**：必修 6 學分、選修 0 學分，總計 6 學分。 * **剩餘畢業學分缺口**：   * 必修：0 學分   *"
+      },
+      {
+        "id": "T03",
+        "category": "正常基準",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.98,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "admission_year": "113",
+              "completed_courses": [
+                "資料庫系統"
+              ],
+              "target_course": "演算法設計"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "你好！根據你提供的入學年度（113 學年）與已修課程（資料庫系統）記錄，系統為你進行了畢業學分與先修資格檢核，結果如下：  ### 1. 先修資格檢核 * **欲修讀課程**：CS202 演算法設計 * **先修資格**：**不符合** ❌"
+      },
+      {
+        "id": "T04",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 27.77,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "CS-305"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "系統已自動將您輸入的 `CS-305` 對應至正確課名（CS305 電腦圖學）。  以下為您查詢到的課程資訊：  * **課程名稱**：電腦圖學 (CS305) * **學分數**：3 學分 * **課程類別**：選修 * **授課教授**"
+      },
+      {
+        "id": "T05",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 2.05,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "admission_year": "112",
+              "completed_courses": [
+                "CS-201",
+                "CS-202"
+              ]
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據您的入學年度（112學年度）與已修課程紀錄，系統已自動將您輸入的課程代碼對應至正確課名： - **CS-201** $\\rightarrow$ `CS201 資料結構` - **CS-202** $\\rightarrow$ `CS202"
+      },
+      {
+        "id": "T06",
+        "category": "格式雜訊與中英混用",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.56,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "Computer Graphics"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "系統已自動將您查詢的英文課程名稱「Computer Graphics」對應至正確的中文課程「CS305 電腦圖學」。  以下是該課程的詳細資訊： * **課程名稱**：電腦圖學 (CS305) * **學分數**：3 學分 * **課程類別"
+      },
+      {
+        "id": "T07",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 2.11,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "admission_year": "112",
+              "completed_courses": [
+                "資料結購",
+                "演算法概論"
+              ]
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "根據您的查詢，系統已為您進行入學畢業學分審查。以下是審查結果：  * **系統自動修正提醒**：   * 您輸入的「資料結購」已自動對應至正確課名：**CS201 資料結構**   * 您輸入的「演算法概論」已自動對應至正確課名：**CS2"
+      },
+      {
+        "id": "T08",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.54,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "電腦圖學概論"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "系統已自動將您查詢的「電腦圖學概論」對應至正確課名「CS305 電腦圖學」。  以下是該課程的相關資訊： * **課程代碼**：CS305 * **課程名稱**：電腦圖學 * **學分數**：3學分 * **課程類別**：選修 * **授課"
+      },
+      {
+        "id": "T09",
+        "category": "錯字與課名變體",
+        "is_valid_lookup": true,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 1,
+        "tool_failures": 0,
+        "loop_interventions": 0,
+        "latency_sec": 1.88,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "資料庫系通"
+            },
+            "status": "success"
+          }
+        ],
+        "answer_preview": "系統已自動將您輸入的「資料庫系通」對應至正確課名「資料庫系統」。  以下為您查詢到的「資料庫系統」課程資訊：  * **課程代碼**：CS310 * **學分數**：3學分 * **課程類別**：選修 * **授課教師**：林美玲 * **"
+      },
+      {
+        "id": "T10",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 1.59,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "量子計算"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "很抱歉，資料庫中查無符合「量子計算」的課程。目前系上所開設的相關核心課程包含： - **CS201 資料結構** - **CS202 演算法設計** - **CS305 電腦圖學** - **CS310 資料庫系統**  若您有其他想查詢的"
+      },
+      {
+        "id": "T11",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 2.03,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "query_course_db",
+            "args": {
+              "keyword": "區塊鏈系統開發"
+            },
+            "status": "not_found"
+          }
+        ],
+        "answer_preview": "很抱歉，經查詢資訊工程學系的課程資料庫，目前沒有開設「區塊鏈系統開發」這門課程。  系上目前有開設的其他課程清單供您參考： * **CS201 資料結構**（必修） * **CS202 演算法設計**（必修） * **CS305 電腦圖學*"
+      },
+      {
+        "id": "T12",
+        "category": "邊界錯誤與迴圈控制",
+        "is_valid_lookup": false,
+        "passed": true,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "tool_successes": 0,
+        "tool_failures": 1,
+        "loop_interventions": 0,
+        "latency_sec": 2.26,
+        "trace_tools": [
+          {
+            "step": 1,
+            "tool": "audit_credits",
+            "args": {
+              "admission_year": "109",
+              "completed_courses": [
+                "資料結構"
+              ]
+            },
+            "status": "error"
+          }
+        ],
+        "answer_preview": "很抱歉，本系統目前入學年度的畢業門檻資料僅支援 **112 學年度**與 **113 學年度**，尚無 109 學年度之畢業學分對照規則。  建議您直接洽詢系辦公室，以確認 109 學年度入學的詳細畢業學分缺口。"
+      }
+    ]
+  }
+}

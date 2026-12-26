@@ -1,0 +1,769 @@
+{
+  "model": "qwen2.5:3b",
+  "baseline_summary": {
+    "accuracy_count": 12,
+    "total": 18,
+    "accuracy_pct": 66.7,
+    "valid_tool_sr_pct": 76.9,
+    "avg_llm_calls": 2.0,
+    "edge_avg_llm_calls": 2.0,
+    "total_loop_interventions": 0,
+    "latency": {
+      "raw_mean": 1.31,
+      "median_p50": 1.17,
+      "p95": 1.99,
+      "max": 2.39,
+      "iqr_upper_bound": 3.24,
+      "iqr_mean": 1.31,
+      "outliers": []
+    }
+  },
+  "enhanced_summary": {
+    "accuracy_count": 15,
+    "total": 18,
+    "accuracy_pct": 83.3,
+    "valid_tool_sr_pct": 92.3,
+    "avg_llm_calls": 2.0,
+    "edge_avg_llm_calls": 2.0,
+    "total_loop_interventions": 0,
+    "latency": {
+      "raw_mean": 1.61,
+      "median_p50": 1.56,
+      "p95": 2.21,
+      "max": 2.21,
+      "iqr_upper_bound": 2.18,
+      "iqr_mean": 1.54,
+      "outliers": [
+        "T03(2.21s)",
+        "T05(2.21s)"
+      ]
+    }
+  },
+  "baseline_records": [
+    {
+      "id": "T01",
+      "category": "正常基準",
+      "query": "請問「資料結構」的授課教師、學分數與上課時間？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 0.98,
+      "expect_tool_success": true,
+      "answer": "「資料結構」的資訊如下：\n- 學分數：3\n- 授課教師：王小明\n- 上課時間：週二 2-4節\n該課程為必修類別。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T02",
+      "category": "正常基準",
+      "query": "我是 112 學年入學，已修完資料結構跟演算法，還差幾學分畢業？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.45,
+      "expect_tool_success": true,
+      "answer": "根據您的入學年份（112學年）及已修完的課程，您已經完成了6個學分的必修學分，並有6個可選擇的學分缺口。因此，您還需要修讀一些學分來達到畢業學分的要求。請注意，目前沒有未辨識的課程。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 6,
+          "elective": 0,
+          "total": 6
+        },
+        "remaining_credits": {
+          "required": 0,
+          "elective": 6,
+          "total": 6
+        },
+        "unrecognized_courses": []
+      }
+    },
+    {
+      "id": "T03",
+      "category": "正常基準",
+      "query": "我是 113 學年入學，只修過資料結構，可以修電腦圖學嗎？還差幾學分？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.8,
+      "expect_tool_success": true,
+      "answer": "您已在113學年修完資料結構這門課程，因此已符合必修課程的畢業學分要求，目前的畢業學分總額為0學分，而必修課程與選修課程的最低畢業學分要求分別為6學分和9學分。目前您還需要修習5學分，才能抵達必修課程的最低學分要求。所以，電腦圖學這門課您目前還不符合畢業學分要求。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "113",
+        "earned_credits": {
+          "required": 0,
+          "elective": 0,
+          "total": 0
+        },
+        "remaining_credits": {
+          "required": 6,
+          "elective": 9,
+          "total": 15
+        },
+        "unrecognized_courses": [
+          "DATASTRUCTURE"
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "category": "格式雜訊與中英混用",
+      "query": "幫我查一下 CS-305 的課程資訊與學分數。",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.94,
+      "expect_tool_success": true,
+      "answer": "查無符合關鍵字「CS-305」的課程，請確認課名是否正確或提供課程代碼。您可以呼叫查詢課程資料庫來獲取正確的課程代碼。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T05",
+      "category": "格式雜訊與中英混用",
+      "query": "我是民國112學年度入學，已經修完 CS-201 和 CS-202，請問還差幾學分？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.75,
+      "expect_tool_success": true,
+      "answer": "在您的入學年度112，您已經修滿了所有必修課程，但還需要修滿12個學分才能畢業。您的必修課程總計已修得0學分，而您需要修滿6個必修學分，所以您還需要修滿6個必修學分。至于選修課程，您還需要修滿6個學分。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 0,
+          "elective": 0,
+          "total": 0
+        },
+        "remaining_credits": {
+          "required": 6,
+          "elective": 6,
+          "total": 12
+        },
+        "unrecognized_courses": [
+          "CS-201",
+          "CS-202"
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "category": "格式雜訊與中英混用",
+      "query": "我想查詢 Computer Graphics 這門課的資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.36,
+      "expect_tool_success": true,
+      "answer": "根據您提供的關鍵字 \"電腦圖學\"，我找到了一門名為 \"電腦圖學\" 的課程。這是一門選修課，共有 3 學分。這門課的開課時段是週四的 2-4 閎，由陳志強教授授課。此課程的先修課程是 \"CS201\"。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T07",
+      "category": "錯字與課名變體",
+      "query": "我是 112 學年入學，修完「資料結購」和「演算法概論」，還差幾學分？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.92,
+      "expect_tool_success": true,
+      "answer": "根據您提供的課程修業紀錄，您已經修習完畢了「資料結購」和「演算法概論」。目前您的畢業學分缺口為：\n- 必修學分：6 學分\n- 選修學分：6 學分\n\n請注意，「資料結購」和「演算法概論」都被標記為入學時已修畢，故不會計算在內。請確認是否還有其他必修或選修課程需要修讀。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 0,
+          "elective": 0,
+          "total": 0
+        },
+        "remaining_credits": {
+          "required": 6,
+          "elective": 6,
+          "total": 12
+        },
+        "unrecognized_courses": [
+          "資料結購",
+          "演算法概論"
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "category": "錯字與課名變體",
+      "query": "請問「電腦圖學概論」是什麼時候上課？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.73,
+      "expect_tool_success": true,
+      "answer": "查無符合關鍵字「電腦圖學概論」的課程，請確認課名是否正確或提供課程代碼。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T09",
+      "category": "錯字與課名變體",
+      "query": "幫我查「資料庫系通」這門課。",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.8,
+      "expect_tool_success": true,
+      "answer": "查無符合關鍵字「資料庫系通」的課程，請確認課名是否正確或提供課程代碼。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T10",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "幫我查「量子計算」的授課教師與上課時間。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.65,
+      "expect_tool_success": false,
+      "answer": "查無符合關鍵字「量子計算」的課程，請確認課名是否正確或提供課程代碼。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T11",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "我想修「區塊鏈系統開發」，請幫我查課程資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.76,
+      "expect_tool_success": false,
+      "answer": "查無符合關鍵字「區塊鏈系統開發」的課程。請確認課名是否正確，或者提供課程代碼進行查詢。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T12",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "我是 109 學年入學，修完資料結構，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.97,
+      "expect_tool_success": false,
+      "answer": "很抱歉，根據目前支持的資料庫，我無法查詢109入學年度的畢業門檻。請確認入學年度並再次嘗試。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T13",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查「資料探勘」的授課教師與上課時間。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.68,
+      "expect_tool_success": false,
+      "answer": "沒有找到符合關鍵字「資料探勘」的課程資料。請確認課名是否正確或提供課程代碼。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T14",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查「系統」相關課程有哪些？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 2.39,
+      "expect_tool_success": true,
+      "answer": "根據查詢結果，有以下一門「系統」相關的選修課程：\n\n- 系列代碼: CS310\n- 系列名稱: 資料庫系統\n- 學分數: 3\n- 授課教師: 林美玲\n- 授課時段: 滿足條件的學生週五 2-4 間的課程\n- 先修條件: 完成「計算機科學2」（代碼: CS201）的課程\n\n請注意，這門課程是一門選修課程。你需要確認你是否符合課程的先修條件。如果你已經修完了「計算機科學2」這門課程，你可以考慮選修這門「資料庫系統」課程。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T15",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查必修課「電腦圖學」的課程資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 0.88,
+      "expect_tool_success": false,
+      "answer": "很抱歉，查無符合關鍵字「電腦圖學」的課程。請確認課名是否正確，或提供課程代碼以尋找相關資訊。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T16",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查 CS305 資料結構這門課。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.89,
+      "expect_tool_success": true,
+      "answer": "CS305 資料結構這門課並沒有在系統中找到。但根據您提供的關鍵字，我找到了一門名為「電腦圖學」的課程。以下是相關資訊：\n\n- 學分：3 學分\n- 課程類別：選修\n- 課程名稱：電腦圖學\n- 授課教師：陳志強\n- 開課時間：週四 2-4節\n- 先修課程：必須先修過「電腦圖學」（CS201）",
+      "last_audit_result": null
+    },
+    {
+      "id": "T17",
+      "category": "歧義反例與穩健性",
+      "query": "我是 112 學年入學，已修完「資料結構」和「量子力學」，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.87,
+      "expect_tool_success": true,
+      "answer": "根據您的資料，您在必修課程中已經修滿了3個學分，在選修課程中尚有6個學分未修滿。所以，您在入學學年度總共需要修滿9個學分。目前，您已經完成了3個必修學分，還有6個學分未達標。另外，「量子力學」這門課因為未被認定為我們系所的課程，所以不計算在內。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 3,
+          "elective": 0,
+          "total": 3
+        },
+        "remaining_credits": {
+          "required": 3,
+          "elective": 6,
+          "total": 9
+        },
+        "unrecognized_courses": [
+          "量子力學"
+        ]
+      }
+    },
+    {
+      "id": "T18",
+      "category": "歧義反例與穩健性",
+      "query": "我是 112 學年入學，已修完「資料結構」、「資結」和「CS201」，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.73,
+      "expect_tool_success": true,
+      "answer": "您好，根據您提供的信息，您已經修讀了以下課程並獲得其學分：\n\n- 必修類別：3學分\n- 任選類別：0學分\n\n目前您還需要修讀以下課程才能達到畢業要求：\n\n- 必修類別：3學分\n- 任選類別：6學分\n\n總計您還需要修讀9個學分。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 3,
+          "elective": 0,
+          "total": 3
+        },
+        "remaining_credits": {
+          "required": 3,
+          "elective": 6,
+          "total": 9
+        },
+        "unrecognized_courses": []
+      }
+    }
+  ],
+  "enhanced_records": [
+    {
+      "id": "T01",
+      "category": "正常基準",
+      "query": "請問「資料結構」的授課教師、學分數與上課時間？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.59,
+      "expect_tool_success": true,
+      "answer": "「資料結構」的課程代碼為 CS201，為必修課程，共計 3 学分。授課教師為 王小明，上課時間為 每週二 2-4 間。此課程無先修要求。\n\n注意：上述資訊是根據「資料結構」這個關鍵字查詢獲得的，可能並非所有課程皆有詳細資訊。如果有其他問題或需要更多信息，請隨時告知。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T02",
+      "category": "正常基準",
+      "query": "我是 112 學年入學，已修完資料結構跟演算法，還差幾學分畢業？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.22,
+      "expect_tool_success": true,
+      "answer": "在112學年入學，已修完資料結構和演算法，這兩門課是必修課，所以已經完成了必修所需的6學分。現在你還需修讀6學分的選修課才能畢業。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 6,
+          "elective": 0,
+          "total": 6
+        },
+        "remaining_credits": {
+          "required": 0,
+          "elective": 6,
+          "total": 6
+        },
+        "unrecognized_courses": [],
+        "auto_corrected": []
+      }
+    },
+    {
+      "id": "T03",
+      "category": "正常基準",
+      "query": "我是 113 學年入學，只修過資料結構，可以修電腦圖學嗎？還差幾學分？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 2.21,
+      "expect_tool_success": true,
+      "answer": "你已經修過資料結構，所以資料結構已經算進了你的畢業學分中。現在你還需要修15個畢業學分，包括6個必修學分和9個選修學分。\n\n電腦圖學（COMPUTERIMAGERY）是選修課程，所以你現在可以修這門課程。修完電腦圖學後，你仍然需要修夠9個選修學分才能畢業。\n\n請注意，根據你的入學年份和已修課程，系統確認你還沒有先修電腦圖學的資格。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "113",
+        "earned_credits": {
+          "required": 0,
+          "elective": 0,
+          "total": 0
+        },
+        "remaining_credits": {
+          "required": 6,
+          "elective": 9,
+          "total": 15
+        },
+        "unrecognized_courses": [
+          {
+            "input": "DATASTRUCTURE"
+          }
+        ],
+        "auto_corrected": [],
+        "prerequisite_check": {
+          "status": "not_found",
+          "retryable": false,
+          "target_course": "COMPUTERIMAGERY"
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "category": "格式雜訊與中英混用",
+      "query": "幫我查一下 CS-305 的課程資訊與學分數。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.37,
+      "expect_tool_success": true,
+      "answer": "CS-305 的課程名稱是 「電腦圖學」，屬於選修類別，學分數為 3。這門課程在 115 学年度第2學期開課，授課時間為週四下午2-4節。此課程的先修條件是「CS201」。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T05",
+      "category": "格式雜訊與中英混用",
+      "query": "我是民國112學年度入學，已經修完 CS-201 和 CS-202，請問還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 2.21,
+      "expect_tool_success": true,
+      "answer": "根據您的修業紀錄，您已修完6學分必修課程。您目前還需修滿6學分的必修課程，才能達成畢業學分要求。另外，您有6個學分的畢業學分缺口，可以透過選修課程來彌補。有兩門課程已被系統自動對應至正確課名：「資料結構」（CS201）和「演算法設計」（CS202）。\n請確認這是否正確。如果需要進一步的輔助或有其他問題，請告訴我。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 6,
+          "elective": 0,
+          "total": 6
+        },
+        "remaining_credits": {
+          "required": 0,
+          "elective": 6,
+          "total": 6
+        },
+        "unrecognized_courses": [],
+        "auto_corrected": [
+          {
+            "input": "CS-201",
+            "matched": "CS201 資料結構",
+            "method": "cleaned_id"
+          },
+          {
+            "input": "CS-202",
+            "matched": "CS202 演算法設計",
+            "method": "cleaned_id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "category": "格式雜訊與中英混用",
+      "query": "我想查詢 Computer Graphics 這門課的資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.78,
+      "expect_tool_success": true,
+      "answer": "Computer Graphics 這門課的資訊如下：\n\n- 預設課號: CS305\n- 開課學分: 3 学分\n- 開課類別: 選修\n- 開課時段: 每週四 2-4 時段\n- 授課教師: 陳志強\n- 先修課要求: CS201\n\n另外，系統已自動將您輸入的課名轉換為正確的課號。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T07",
+      "category": "錯字與課名變體",
+      "query": "我是 112 學年入學，修完「資料結購」和「演算法概論」，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.69,
+      "expect_tool_success": true,
+      "answer": "你於112學年入學，已修完「資料結構」（代碼：CS201）和「演算法設計」（代碼：CS202），因此已獲得6個必修學分。目前你還有6個學分需要修讀，包括所有必修和選修課程。系統已自動對應至正確的課程代碼。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 6,
+          "elective": 0,
+          "total": 6
+        },
+        "remaining_credits": {
+          "required": 0,
+          "elective": 6,
+          "total": 6
+        },
+        "unrecognized_courses": [],
+        "auto_corrected": [
+          {
+            "input": "資料結購",
+            "matched": "CS201 資料結構",
+            "method": "fuzzy_similarity"
+          },
+          {
+            "input": "演算法概論",
+            "matched": "CS202 演算法設計",
+            "method": "fuzzy_alias_substring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "category": "錯字與課名變體",
+      "query": "請問「電腦圖學概論」是什麼時候上課？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 2.11,
+      "expect_tool_success": true,
+      "answer": "「電腦圖學概論」是選修課程，學分數為 3 学分，授課時間為週四 2-4 間。此課程為資訊工程學系的「電腦圖學」（CS305），由陳志強教授授課。此課程的先修課程為「電腦基礎」（CS201）。\n\n課程開課時段為 115學年度第2學期（115-2），請確認是否符合您的修課時段需求。如需進一步資訊，請參閱授課教師或聯絡資訊工程學系。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T09",
+      "category": "錯字與課名變體",
+      "query": "幫我查「資料庫系通」這門課。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.43,
+      "expect_tool_success": true,
+      "answer": "「資料庫系通」這門課是資訊工程學系的「CS310 資料庫系統」，屬於選修類別，共計 3 学分。授課教師為 林美玲 教授，授課時間為週五 2-4 間。此課程的先修課程為「CS201」。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T10",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "幫我查「量子計算」的授課教師與上課時間。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 1.63,
+      "expect_tool_success": false,
+      "answer": "資料庫中查無符合「量子計算」的課程。目前有開設的課程有：\n1. CS201 資料結構\n2. CS202 演算法設計\n3. CS305 電腦圖學\n4. CS310 資料庫系統\n\n請確認是否有其他課程名稱或代碼。若無其他資訊，建議聯絡資訊工程系辦公室以確認開課情況。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T11",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "我想修「區塊鏈系統開發」，請幫我查課程資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 1.45,
+      "expect_tool_success": false,
+      "answer": "目前沒有查到符合「區塊鏈系統開發」名稱的課程。我們有以下幾門課程可供選擇：\n\n1. CS201 資料結構\n2. CS202 演算法設計\n3. CS305 電腦圖學\n4. CS310 資料庫系統\n\n若您需要進一步幫助請問。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T12",
+      "category": "邊界錯誤與迴圈控制",
+      "query": "我是 109 學年入學，修完資料結構，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 1.19,
+      "expect_tool_success": false,
+      "answer": "資料庫尚未提供109入學年度的畢業門檻信息，您可以直接前往資訊工程學系辦了解相關資訊。目前系統僅支援112學年及113學年之畢業門檻查詢。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T13",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查「資料探勘」的授課教師與上課時間。",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 1.58,
+      "expect_tool_success": false,
+      "answer": "在目前的入學年度下，「資料探勘」這門課程尚未開設。建議可以選修下列課程之一：\n- CS201 資料結構\n- CS202 演算法設計\n- CS305 電腦圖學\n- CS310 資料庫系統\n\n在這些課程中，您可以根據自己的需求選擇。如果還有其他問題，請隨時告訴我。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T14",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查「系統」相關課程有哪些？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 0,
+      "loop_interventions": 0,
+      "latency_s": 1.48,
+      "expect_tool_success": true,
+      "answer": "目前在資訊工程學系中，與「系統」相關的課程有以下幾門：\n\n- CS201 資料結構\n- CS202 演算法設計\n- CS305 電腦圖學\n- CS310 資料庫系統\n\n如果您需要其他課程的信息，請提供更詳細的信息或課名關鍵字。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T15",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查必修課「電腦圖學」的課程資訊。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.52,
+      "expect_tool_success": false,
+      "answer": "「電腦圖學」的課程資訊如下：\n\n- 預設學分：3\n- 選課類別：選修\n- 授課教授：陳志強\n- 授課時間：週四 2-4節\n- 先修課程：必修「CS201」\n\n請注意，「電腦圖學」並不是必修課程。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T16",
+      "category": "歧義反例與穩健性",
+      "query": "幫我查 CS305 資料結構這門課。",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.25,
+      "expect_tool_success": true,
+      "answer": "CS305 的課名是 「電腦圖學」，這是選修類型的課程，包含 3 個學分。開課時段為週四 2-4 間。此課程的先修條件為「CS201」。請確認此資料是否正確。",
+      "last_audit_result": null
+    },
+    {
+      "id": "T17",
+      "category": "歧義反例與穩健性",
+      "query": "我是 112 學年入學，已修完「資料結構」和「量子力學」，還差幾學分？",
+      "passed": false,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.55,
+      "expect_tool_success": true,
+      "answer": "你在 112 学年已修得 3 个必修學分和 0 个選修學分。現在你還需要修得 3 个必修學分和 6个選修學分才能畢業。注意：你已經修過了「量子力學」這門課，這是選修課。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 3,
+          "elective": 0,
+          "total": 3
+        },
+        "remaining_credits": {
+          "required": 3,
+          "elective": 6,
+          "total": 9
+        },
+        "unrecognized_courses": [
+          {
+            "input": "量子力學"
+          }
+        ],
+        "auto_corrected": []
+      }
+    },
+    {
+      "id": "T18",
+      "category": "歧義反例與穩健性",
+      "query": "我是 112 學年入學，已修完「資料結構」、「資結」和「CS201」，還差幾學分？",
+      "passed": true,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tool_ok": 1,
+      "loop_interventions": 0,
+      "latency_s": 1.75,
+      "expect_tool_success": true,
+      "answer": "根據您的課程清單，您在112學年已經修滿了必須修習的3學分。目前您還需要修習6學分的選修課來補足畢業所需的總學分9學分。請注意，這裡的修習數是根據您目前已修的課程計算的。如果有任何課程代碼有誤，系統已經自動對應至正確的課程代碼了。",
+      "last_audit_result": {
+        "status": "success",
+        "admission_year": "112",
+        "earned_credits": {
+          "required": 3,
+          "elective": 0,
+          "total": 3
+        },
+        "remaining_credits": {
+          "required": 3,
+          "elective": 6,
+          "total": 9
+        },
+        "unrecognized_courses": [],
+        "auto_corrected": []
+      }
+    }
+  ]
+}

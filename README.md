@@ -42,35 +42,44 @@ course-agent/
 ├── data/
 │   └── courses.json                     # 課程目錄、英文別名與 112/113 畢業門檻規則
 ├── src/
-│   ├── agent.py                         # CourseAgent 核心與 CLI 互動進入點（ReAct、Memory、Loop Control）
-│   └── tools.py                         # query_course_db 與 audit_credits 實作
-├── tests/
-│   ├── test_dataset.json                # 18 題自動化評測集（含 6 題歧義反例）
-│   ├── run_eval.py                      # 自動化評測腳本（預熱 + Tukey IQR 統計）
-│   ├── eval_results_hw4_7b.json         # qwen2.5:7b 對照評測紀錄
-│   └── eval_results_hw4_qwen2.5_3b.json # qwen2.5:3b 最終評測紀錄
-└── documents/
-    ├── 專案規劃文件_411285024_張皓宇.pdf    # 文件 A：專案規劃文件（正式版）
-    └── 技術報告文件_411285024_張皓宇.pdf    # 文件 B：技術報告文件（正式版）
+│   ├── tools.py              # 確定性工具實作（支援 baseline / enhanced 模式）
+│   └── agent.py              # ReAct Agent 核心、Loop Control 與指標追蹤
+└── tests/
+    ├── test_dataset.json     # 作業三 12 題自動化評測資料集
+    ├── run_eval.py           # Before (Baseline) vs. After (Enhanced) 自動化評測腳本
+    └── eval_results.json     # 實測評測原始紀錄輸出
 ```
 
----
-
-## 三、系統需求（System Requirements）
-
-- **作業系統**：Windows 10 / 11（PowerShell）、Linux 或 macOS
-- **容器環境**：Podman 4.x 以上（Windows / macOS 請確認 `podman machine` 已啟動）
-- **本地模型服務**：Ollama 最新版（需預留約 2.5 GB 磁碟空間供 `qwen2.5:3b` 使用）
-- **硬體建議**：具備 4 GB 以上 VRAM 之獨立顯示卡（入門級 4 GB VRAM 本地環境即可將 qwen2.5:3b 全數載入 GPU 加速）
+> **資料說明**：`data/courses.json` 目前採用精簡模擬資料（收錄 4 門代表性課程 `CS201`–`CS310` 與 112、113 學年度簡化畢業學分門檻），用於原型驗證與可預測之對照實驗；因資料層與程式邏輯解耦，後續可直接擴充匯入完整系所課表與歷年畢業規則。
 
 ---
 
-## 四、安裝與環境設定（Installation & Configuration）
+## 二、Tool 定義與錯誤處理
 
-### 1. 下載專案原始碼
+系統於 `src/tools.py` 實作兩項外部工具，並於作業三新增 `mode="enhanced"` 強化邏輯（預設啟用；可透過環境變數 `AGENT_MODE=baseline` 切換回作業二原版邏輯）：
 
-```powershell
-git clone https://github.com/haoyu6407-droid/course-agent.git
+| Tool 名稱 | 目的 | 輸入參數（Input） | 輸出格式（Output） | 錯誤處理與容錯機制（Error Handling） |
+| :--- | :--- | :--- | :--- | :--- |
+| `query_course_db` | 查詢系所課程資料庫，取得課程代碼、學分數、授課教師、開課時段與先修要求。 | `keyword`（string，選填）：課名、英文課名或代碼<br>`category`（string，選填）：`required` / `elective` | JSON 字串；成功時回傳 `status: "success"`、`courses`、`match_method` 與選填之 `auto_corrected`。 | 1. 內建五階段解析（課號清洗、英文對照、正式課名與俗稱、雙向子字串、`difflib` 模糊比對）。<br>2. 確定查無資料時回傳 `status: "not_found"`、`retryable: false` 與現有課程清單，防止重複重試。 |
+| `audit_credits` | 依據入學年度與已修課程清單，進行確定性學分缺口計算與先修資格比對。 | `admission_year`（string，必填）：入學年度<br>`completed_courses`（array[string]，必填）：已修課程清單<br>`target_course`（string，選填）：欲檢核先修之課程 | JSON 字串；包含 `earned_credits`、`remaining_credits`、`unrecognized_courses`、`auto_corrected` 與 `prerequisite_check`。 | 1. 正規表達式自動清洗入學年度（如 `民國112學年度` → `112`）與課號（`CS-201` → `CS201`）。<br>2. 資料庫未收錄該年度時回傳 `status: "error"`、`retryable: false` 與支援年度清單。<br>3. 無法辨識課程歸入 `unrecognized_courses` 並視相似度提供 `suggestion`。 |
+
+---
+
+## 三、環境建置與 Podman 執行方式
+
+### 1. 前置需求
+* 已安裝並啟動 Podman（Windows / macOS 請先執行 `podman machine start`）。
+* 準備任一支援 OpenAI 相容 API 與 Tool Calling 之 LLM 端點（Google Gemini API、OpenAI API 或本機 Ollama）。
+
+> **測試環境與相容性說明**：
+> - 本專案之實測與下方數據皆於 Podman 容器內使用 **Google Gemini API（`gemini-3.5-flash-lite`）** 完成。
+> - 因底層採用 OpenAI 相容 SDK 實作，可透過環境變數直接切換至 OpenAI API 或本機 Ollama（預設 `LLM_TIMEOUT=120` 秒以容納本機模型載入與推論時間）。
+> - 若使用本機 Ollama 測試，請選用支援 Tool Calling 之模型（如 `qwen2.5:7b`、`llama3.1`），並確認主機端已開放容器連線（例如設定 `OLLAMA_HOST=0.0.0.0`，或於 Linux 環境改加 `--network=host` 並將 `LLM_BASE_URL` 設為 `http://127.0.0.1:11434/v1`）。
+
+### 2. 建置容器映像檔
+
+```bash
+git clone [https://github.com/haoyu6407-droid/course-agent.git](https://github.com/haoyu6407-droid/course-agent.git)
 cd course-agent
 ```
 

@@ -1,6 +1,6 @@
 # 臺北大學資工系智慧課程諮詢 Agent（`course-agent`）
 
-本專案為 AI Agent 課程期末專案（作業四定稿版），實作一套部署於 **Podman** 容器環境、並串接本地端 **Ollama** 大語言模型的課程諮詢與畢業學分檢核系統。系統透過 **ReAct** 推理迴圈與確定性外部工具，協助學生以自然語言查詢課程資訊、檢核先修資格，並精準計算畢業學分缺口。
+本專案為 AI Agent 課程期末專案（作業四定稿版），實作一套部署於 **Podman** 容器環境、並串接本地端 **Ollama** 大語言模型的課程諮詢與畢業學分檢核系統。系統透過 **ReAct** 推理迴圈與確定性外部工具，協助學生以自然語言查詢課程資訊、檢核先修資格，並計算畢業學分缺口。
 
 - **開發者**：張皓宇（學號：411285024，資訊工程學系）
 - **Repository**：`https://github.com/haoyu6407-droid/course-agent`
@@ -26,7 +26,7 @@
 | Guardrails | Yes | 輸入清洗、相似度門檻、`retryable: false` 與 Loop Control |
 | RAG | No | 課程與門檻屬高度結構化 JSON 與數值規則，確定性工具比對更精準低延遲（較作業一初版調整） |
 | Self-Reflection | No | 確定性查詢無需多輪自我反思，避免拉高本地 3B 模型延遲與漂移風險 |
-| Multi-Agent | No | 單一 ReAct Agent 與兩項工具已可完整覆蓋需求 |
+| Multi-Agent | No | 單一 ReAct Agent 與兩項工具已可覆蓋核心需求 |
 
 ---
 
@@ -42,21 +42,26 @@ course-agent/
 ├── data/
 │   └── courses.json                     # 課程目錄、英文別名與 112/113 畢業門檻規則
 ├── src/
-│   ├── tools.py              # 確定性工具實作（支援 baseline / enhanced 模式）
-│   └── agent.py              # ReAct Agent 核心、Loop Control 與指標追蹤
-└── tests/
-    ├── test_dataset.json     # 作業三 12 題自動化評測資料集
-    ├── run_eval.py           # Before (Baseline) vs. After (Enhanced) 自動化評測腳本
-    └── eval_results.json     # 實測評測原始紀錄輸出
+│   ├── agent.py                         # CourseAgent 核心與 CLI 互動進入點（ReAct、Memory、Loop Control）
+│   └── tools.py                         # 確定性工具實作（支援 baseline / enhanced 模式）
+├── tests/
+│   ├── test_dataset.json                # 18 題自動化評測資料集（含 6 題歧義反例）
+│   ├── run_eval.py                      # Before (Baseline) vs. After (Enhanced) 自動化評測腳本（預熱 + Tukey IQR 統計）
+│   ├── eval_results.json                # 先前階段評測紀錄輸出
+│   ├── eval_results_hw4_7b.json         # qwen2.5:7b 對照評測紀錄
+│   └── eval_results_hw4_qwen2.5_3b.json # qwen2.5:3b 最終評測紀錄
+└── documents/
+    ├── 專案規劃文件_411285024_張皓宇.pdf  # 文件 A：專案規劃文件（正式版）
+    └── 技術報告文件_411285024_張皓宇.pdf  # 文件 B：技術報告文件（正式版）
 ```
 
 > **資料說明**：`data/courses.json` 目前採用精簡模擬資料（收錄 4 門代表性課程 `CS201`–`CS310` 與 112、113 學年度簡化畢業學分門檻），用於原型驗證與可預測之對照實驗；因資料層與程式邏輯解耦，後續可直接擴充匯入完整系所課表與歷年畢業規則。
 
 ---
 
-## 二、Tool 定義與錯誤處理
+## 三、Tool 定義與錯誤處理
 
-系統於 `src/tools.py` 實作兩項外部工具，並於作業三新增 `mode="enhanced"` 強化邏輯（預設啟用；可透過環境變數 `AGENT_MODE=baseline` 切換回作業二原版邏輯）：
+系統於 `src/tools.py` 實作兩項外部工具，預設啟用 `mode="enhanced"` 強化邏輯（可透過環境變數 `AGENT_MODE=baseline` 切換回原版對照邏輯）：
 
 | Tool 名稱 | 目的 | 輸入參數（Input） | 輸出格式（Output） | 錯誤處理與容錯機制（Error Handling） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -65,25 +70,23 @@ course-agent/
 
 ---
 
-## 三、環境建置與 Podman 執行方式
+## 四、系統需求與環境設定（Installation & Configuration）
 
-### 1. 前置需求
-* 已安裝並啟動 Podman（Windows / macOS 請先執行 `podman machine start`）。
-* 準備任一支援 OpenAI 相容 API 與 Tool Calling 之 LLM 端點（Google Gemini API、OpenAI API 或本機 Ollama）。
+### 1. 系統需求（System Requirements）
 
-> **測試環境與相容性說明**：
-> - 本專案之實測與下方數據皆於 Podman 容器內使用 **Google Gemini API（`gemini-3.5-flash-lite`）** 完成。
-> - 因底層採用 OpenAI 相容 SDK 實作，可透過環境變數直接切換至 OpenAI API 或本機 Ollama（預設 `LLM_TIMEOUT=120` 秒以容納本機模型載入與推論時間）。
-> - 若使用本機 Ollama 測試，請選用支援 Tool Calling 之模型（如 `qwen2.5:7b`、`llama3.1`），並確認主機端已開放容器連線（例如設定 `OLLAMA_HOST=0.0.0.0`，或於 Linux 環境改加 `--network=host` 並將 `LLM_BASE_URL` 設為 `http://127.0.0.1:11434/v1`）。
+- **作業系統**：Windows 10 / 11（PowerShell）、Linux 或 macOS
+- **容器環境**：Podman 4.x 以上（Windows / macOS 請先執行 `podman machine start`）
+- **本地模型服務**：Ollama 最新版（需預留約 2.5 GB 磁碟空間供 `qwen2.5:3b` 使用）
+- **硬體建議**：8 GB 以上系統記憶體；具備 4 GB 以上 VRAM 之獨立顯示卡（入門級 4 GB VRAM 本地環境即可將 `qwen2.5:3b` 載入 GPU 加速推論）
 
-### 2. 建置容器映像檔
+### 2. 下載專案原始碼
 
-```bash
+```powershell
 git clone [https://github.com/haoyu6407-droid/course-agent.git](https://github.com/haoyu6407-droid/course-agent.git)
 cd course-agent
 ```
 
-### 2. 安裝 Ollama 並拉取本地模型
+### 3. 安裝 Ollama 並拉取本地模型
 
 ```powershell
 winget install Ollama.Ollama
@@ -97,7 +100,7 @@ ollama pull qwen2.5:3b
 ollama list
 ```
 
-### 3. 設定 Ollama 接受 Podman 容器連線（Windows 必做）
+### 4. 設定 Ollama 接受 Podman 容器連線（Windows 必做）
 
 Ollama 預設僅監聽 `127.0.0.1`，須將監聽位址設為 `0.0.0.0` 讓 Podman 容器可透過 `host.containers.internal` 存取：
 
@@ -107,7 +110,9 @@ Ollama 預設僅監聽 `127.0.0.1`，須將監聽位址設為 `0.0.0.0` 讓 Podm
 
 設定後，請於右下角系統匣對 **Ollama 圖示按右鍵 → Quit Ollama**，再從開始功能表重新啟動 Ollama。
 
-### 4. 建立 `.env` 環境變數檔
+*(若於 Linux 環境使用，可改加 `--network=host` 並將 `LLM_BASE_URL` 設為 `http://127.0.0.1:11434/v1`。)*
+
+### 5. 建立 `.env` 環境變數檔
 
 複製 `.env.example` 為 `.env`：
 
@@ -119,15 +124,18 @@ Copy-Item .env.example .env
 
 ```env
 LLM_API_KEY=ollama
-LLM_BASE_URL=http://host.containers.internal:11434/v1
+LLM_BASE_URL=[http://host.containers.internal:11434/v1](http://host.containers.internal:11434/v1)
 LLM_MODEL=qwen2.5:3b
 LLM_TIMEOUT=180
 AGENT_MODE=enhanced
 ```
 
-### 5. 套件相依性（Dependencies）
+### 6. 套件相依性（Dependencies）
 
-本機端無須另外安裝 Python 環境；所有相依套件均於建置容器時依據 `requirements.txt` 自動安裝（包含 OpenAI 相容 SDK 與 `python-dotenv` 等套件）。
+本機端無須另外安裝 Python 環境；所有相依套件均於建置容器時依據 `requirements.txt` 自動安裝：
+
+- `openai>=1.50.0`（呼叫本地 Ollama OpenAI-Compatible Endpoint）
+- `python-dotenv>=1.0.1`（讀取 `.env` 設定檔）
 
 ---
 
@@ -173,7 +181,7 @@ podman run -it --rm --env-file .env -v "${PWD}\tests:/app/tests" course-agent:hw
 | 延遲 P95 / Max | 1.99s / 2.39s | 2.21s / 2.21s | - |
 | 延遲 IQR 剔除後平均 | 1.31s | 1.54s | +0.23s |
 
-- **IQR 離群值明細（上限 $Q_3 + 1.5 \times IQR$）**：
+- **IQR 離群值明細（上限 Q3 + 1.5 × IQR）**：
   - Baseline（上限 `3.24s`）：無
   - Enhanced（上限 `2.18s`）：`['T03(2.21s)', 'T05(2.21s)']`
 - \*有效查詢 Tool 成功率分母為預期應成功查詢（`expect_tool_success=true`）之實際工具呼叫總次數。
@@ -184,9 +192,11 @@ podman run -it --rm --env-file .env -v "${PWD}\tests:/app/tests" course-agent:hw
 - **T13（措辭未命中關鍵字）**：工具層已正確回傳 `status: "not_found"`（無偽陽性誤配），僅因回覆採用「尚未開設」而非評測腳本預設關鍵字組而被判 Fail。
 - **T17（輸出解讀幻覺）**：工具層正確算得剩餘 9 學分並將「量子力學」列於 `unrecognized_courses`，但模型在最終文字中誤稱其為「選修課」。
 
+*(註：T03 工具層回傳 `status: "success"`；有效查詢 Tool 成功率為 `92.3%`（12/13），主因係 T14 模型多帶了 `category: "required"`（`CS310` 屬選修）導致工具回傳 `not_found`，惟回覆中附帶的開設清單仍涵蓋 `CS310`，故判定通過。)*
+
 ### 跨規模硬體效能對照（入門級 4 GB VRAM 環境）
 
-在相同 18 題測試集下，先期對照測試 `qwen2.5:7b`（Enhanced）之 `ollama ps` 顯示 `55% CPU / 45% GPU` 混合推論，有效查詢 Tool 成功率達 `100.0%`，但單題延遲 Raw Mean 為 `23.5s`（Median `24.01s`，P95 `34.15s` / Max `35.83s`，IQR 剔除 `T03(35.83s)` 後平均 `22.77s`）。考量 4 GB VRAM 限制與即時互動體驗，正式版採用 `qwen2.5:3b`（Raw Mean `1.61s`，速度約為 7B 混合推論的 **14.6 倍**）。
+在相同 18 題測試集下，先期對照測試 `qwen2.5:7b`（Enhanced）之 `ollama ps` 顯示 `55% CPU / 45% GPU` 混合推論，有效查詢 Tool 成功率達 `100.0%`，但單題延遲 Raw Mean 為 `23.50s`（Median `24.01s`，P95 `34.15s` / Max `35.83s`，IQR 剔除 `T03(35.83s)` 後平均 `22.77s`）。考量 4 GB VRAM 限制與即時互動體驗，正式版採用 `qwen2.5:3b`（Raw Mean `1.61s`，速度約為 7B 混合推論的 **14.6 倍**）。
 
 ---
 

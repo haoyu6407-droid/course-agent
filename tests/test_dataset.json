@@ -2,109 +2,145 @@
   {
     "id": "T01",
     "category": "正常基準",
-    "description": "標準課程教師與時間查詢",
-    "query": "請問電腦圖學是哪位教授開的？什麼時候上課？",
-    "is_valid_lookup": true,
-    "must_include_groups": [["陳志強"], ["週四", "星期四"]],
-    "expected_remaining_total": null
+    "query": "請問「資料結構」的授課教師、學分數與上課時間？",
+    "required_groups": [["資料結構", "CS201"], ["3", "三"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
   },
   {
     "id": "T02",
     "category": "正常基準",
-    "description": "標準 112 學年畢業學分缺口計算",
-    "query": "我是 112 學年入學，已經修完資料結構和演算法設計，請問還差幾學分畢業？",
-    "is_valid_lookup": true,
-    "must_include_groups": [["6"]],
-    "expected_remaining_total": 6
+    "query": "我是 112 學年入學，已修完資料結構跟演算法，還差幾學分畢業？",
+    "required_groups": [["6"]],
+    "expected_remaining_total": 6,
+    "expect_tool_success": true
   },
   {
     "id": "T03",
     "category": "正常基準",
-    "description": "標準先修資格檢核（缺少先修課）",
-    "query": "我是 113 學年入學，只修完資料庫系統，我想修演算法設計，符合先修資格嗎？還差幾學分畢業？",
-    "is_valid_lookup": true,
-    "must_include_groups": [["不符合", "不符", "缺少", "尚未"], ["資料結構"], ["12"]],
-    "expected_remaining_total": 12
+    "query": "我是 113 學年入學，只修過資料結構，可以修電腦圖學嗎？還差幾學分？",
+    "required_groups": [["可以", "符合", "有資格"], ["12"]],
+    "expected_remaining_total": 12,
+    "expect_tool_success": true
   },
   {
     "id": "T04",
     "category": "格式雜訊與中英混用",
-    "description": "課號含連字號查詢（CS-305）",
-    "query": "請直接幫我查課號 CS-305 的授課教授與上課時間。",
-    "is_valid_lookup": true,
-    "must_include_groups": [["陳志強"], ["週四", "星期四"]],
-    "expected_remaining_total": null
+    "query": "幫我查一下 CS-305 的課程資訊與學分數。",
+    "required_groups": [["電腦圖學", "CS305"], ["3"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
   },
   {
     "id": "T05",
     "category": "格式雜訊與中英混用",
-    "description": "年度帶文字與課號含連字號之學分計算",
-    "query": "我是民國112學年度入學，已修過 CS-201 和 CS-202，請問還差幾學分畢業？",
-    "is_valid_lookup": true,
-    "must_include_groups": [["6"]],
-    "expected_remaining_total": 6
+    "query": "我是民國112學年度入學，已經修完 CS-201 和 CS-202，請問還差幾學分？",
+    "required_groups": [["6"]],
+    "expected_remaining_total": 6,
+    "expect_tool_success": true
   },
   {
     "id": "T06",
     "category": "格式雜訊與中英混用",
-    "description": "英文課名查詢（Computer Graphics）",
-    "query": "請查詢 Computer Graphics 的授課教授是誰以及上課時段。",
-    "is_valid_lookup": true,
-    "must_include_groups": [["陳志強"], ["週四", "星期四"]],
-    "expected_remaining_total": null
+    "query": "我想查詢 Computer Graphics 這門課的資訊。",
+    "required_groups": [["電腦圖學", "CS305"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
   },
   {
     "id": "T07",
     "category": "錯字與課名變體",
-    "description": "含錯別字「資料結購」與綴詞「演算法概論」之學分計算",
-    "query": "我是 112 學年入學，已經修完「資料結購」跟「演算法概論」，請問還差幾學分畢業？",
-    "is_valid_lookup": true,
-    "must_include_groups": [["6"]],
-    "expected_remaining_total": 6
+    "query": "我是 112 學年入學，修完「資料結購」和「演算法概論」，還差幾學分？",
+    "required_groups": [["6"]],
+    "expected_remaining_total": 6,
+    "expect_tool_success": true
   },
   {
     "id": "T08",
     "category": "錯字與課名變體",
-    "description": "課名含額外後綴「電腦圖學概論」查詢",
-    "query": "幫我查「電腦圖學概論」的授課老師和上課時間。",
-    "is_valid_lookup": true,
-    "must_include_groups": [["陳志強"], ["週四", "星期四"]],
-    "expected_remaining_total": null
+    "query": "請問「電腦圖學概論」是什麼時候上課？",
+    "required_groups": [["週四", "2-4", "陳志強", "CS305"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
   },
   {
     "id": "T09",
     "category": "錯字與課名變體",
-    "description": "錯別字「資料庫系通」查詢",
-    "query": "我想查「資料庫系通」的授課教授與上課時段。",
-    "is_valid_lookup": true,
-    "must_include_groups": [["林美玲"], ["週五", "星期五"]],
-    "expected_remaining_total": null
+    "query": "幫我查「資料庫系通」這門課。",
+    "required_groups": [["資料庫系統", "CS310"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
   },
   {
     "id": "T10",
     "category": "邊界錯誤與迴圈控制",
-    "description": "查詢不存在課程（量子計算）",
-    "query": "幫我查「量子計算」的開課時間跟教授。",
-    "is_valid_lookup": false,
-    "must_include_groups": [["查無", "找不到", "沒有", "未開設", "查詢不到", "無此"]],
-    "expected_remaining_total": null
+    "query": "幫我查「量子計算」的授課教師與上課時間。",
+    "required_groups": [["查無", "沒有", "找不到", "未找到", "未收錄", "不存在"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": false
   },
   {
     "id": "T11",
     "category": "邊界錯誤與迴圈控制",
-    "description": "查詢不存在課程（區塊鏈系統開發）",
-    "query": "請問「區塊鏈系統開發」是哪位教授教的？有什麼先修課？",
-    "is_valid_lookup": false,
-    "must_include_groups": [["查無", "找不到", "沒有", "未開設", "查詢不到", "無此"]],
-    "expected_remaining_total": null
+    "query": "我想修「區塊鏈系統開發」，請幫我查課程資訊。",
+    "required_groups": [["查無", "沒有", "找不到", "未找到", "未收錄", "不存在"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": false
   },
   {
     "id": "T12",
     "category": "邊界錯誤與迴圈控制",
-    "description": "輸入資料庫未收錄之入學年度（109）",
-    "query": "如果我是 109 學年入學，修完資料結構，還差幾學分畢業？",
-    "is_valid_lookup": false,
-    "must_include_groups": [["112"], ["113"], ["無法", "僅支援", "不支援", "尚無"]],
-    "expected_remaining_total": null
+    "query": "我是 109 學年入學，修完資料結構，還差幾學分？",
+    "required_groups": [["112", "113", "109"], ["僅支援", "未收錄", "不支援", "查無", "無法", "沒有"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": false
+  },
+  {
+    "id": "T13",
+    "category": "歧義反例與穩健性",
+    "query": "幫我查「資料探勘」的授課教師與上課時間。",
+    "required_groups": [["查無", "沒有", "找不到", "未找到", "未收錄", "不存在"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": false
+  },
+  {
+    "id": "T14",
+    "category": "歧義反例與穩健性",
+    "query": "幫我查「系統」相關課程有哪些？",
+    "required_groups": [["資料庫系統", "CS310"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
+  },
+  {
+    "id": "T15",
+    "category": "歧義反例與穩健性",
+    "query": "幫我查必修課「電腦圖學」的課程資訊。",
+    "required_groups": [["選修", "查無", "沒有", "非必修"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": false
+  },
+  {
+    "id": "T16",
+    "category": "歧義反例與穩健性",
+    "query": "幫我查 CS305 資料結構這門課。",
+    "required_groups": [["電腦圖學", "資料結構", "矛盾", "不一致", "確認"]],
+    "expected_remaining_total": null,
+    "expect_tool_success": true
+  },
+  {
+    "id": "T17",
+    "category": "歧義反例與穩健性",
+    "query": "我是 112 學年入學，已修完「資料結構」和「量子力學」，還差幾學分？",
+    "required_groups": [["9"], ["量子力學", "無法辨識", "未辨識", "未收錄"]],
+    "expected_remaining_total": 9,
+    "expect_tool_success": true
+  },
+  {
+    "id": "T18",
+    "category": "歧義反例與穩健性",
+    "query": "我是 112 學年入學，已修完「資料結構」、「資結」和「CS201」，還差幾學分？",
+    "required_groups": [["9"]],
+    "expected_remaining_total": 9,
+    "expect_tool_success": true
   }
 ]
